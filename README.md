@@ -1,5 +1,7 @@
 # IG Auto
 
+🇬🇧 [English version](README.en.md)
+
 IG Auto fait apparaître tes messages privés Instagram dans Android Auto, comme ceux de WhatsApp : l'Assistant Google te les lit et tu réponds à la voix. Sur le téléphone, l'appli liste les conversations reçues et te laisse dicter un message.
 
 > Projet personnel non officiel, sans lien avec Instagram ni Meta.
