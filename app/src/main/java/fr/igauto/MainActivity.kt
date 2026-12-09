@@ -38,7 +38,7 @@ class MainActivity : Activity() {
         steps = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            addView(text("IG Auto", 28f, bold = true))
+            addView(text("IGInAndroidAuto", 28f, bold = true))
             addView(text("Tes messages privés Instagram dans Android Auto, avec réponse vocale.", 16f))
             addView(steps)
         }
@@ -100,13 +100,13 @@ class MainActivity : Activity() {
         val listening = NotificationManagerCompat.getEnabledListenerPackages(this).contains(packageName)
         step(
             listening, "Lire les notifications Instagram", "Ouvrir les réglages",
-            "Option grisée ? Paramètres → Applis → IG Auto → ⋮ → « Autoriser les paramètres restreints »."
+            "Option grisée ? Paramètres → Applis → IGInAndroidAuto → ⋮ → « Autoriser les paramètres restreints »."
         ) { startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)) }
 
         val awake = getSystemService(PowerManager::class.java).isIgnoringBatteryOptimizations(packageName)
         step(
             awake, "Rester actif en arrière-plan", "Ouvrir les réglages",
-            "Choisis « Toutes les applis » → IG Auto → « Ne pas optimiser »."
+            "Choisis « Toutes les applis » → IGInAndroidAuto → « Ne pas optimiser »."
         ) { startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)) }
 
         info("ℹ️", "Dans Android Auto : Paramètres développeur → coche « Sources inconnues ».")
@@ -115,7 +115,7 @@ class MainActivity : Activity() {
         info(
             if (Bridge.inCar(this)) "🚗" else "📱",
             if (Bridge.inCar(this)) "Connecté à Android Auto : les messages y sont envoyés."
-            else "Pas en voiture : IG Auto reste discret (pas de notifications en double)."
+            else "Pas en voiture : IGInAndroidAuto reste discret (pas de notifications en double)."
         )
         when (Bridge.lastIgHadReply) {
             null -> info("⏳", "Réponse vocale : en attente d'un message Instagram pour vérifier.")

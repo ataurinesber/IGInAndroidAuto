@@ -13,7 +13,7 @@
 
     <application
         android:icon="@mipmap/ic_launcher"
-        android:label="IG Auto"
+        android:label="IGInAndroidAuto"
         android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar">
 
         <meta-data
