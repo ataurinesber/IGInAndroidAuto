@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ataurinesber.github.io/IGauto/sitemap.xml

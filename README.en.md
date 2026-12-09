@@ -2,7 +2,9 @@
 
 🇫🇷 [Version française](README.md)
 
-IG Auto brings your Instagram DMs into Android Auto, the way WhatsApp messages show up: Google Assistant reads them aloud and you reply by voice. On your phone, the app lists the conversations it has received and lets you dictate a message.
+Read and reply to Instagram messages while driving: IG Auto brings your Instagram DMs into Android Auto, the way WhatsApp messages show up. Google Assistant reads them aloud and you reply by voice.
+
+Website: https://ataurinesber.github.io/IGauto/ On your phone, the app lists the conversations it has received and lets you dictate a message.
 
 > Unofficial personal project, not affiliated with Instagram or Meta.
 
