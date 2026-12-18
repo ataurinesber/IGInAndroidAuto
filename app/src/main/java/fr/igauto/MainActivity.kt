@@ -154,7 +154,7 @@ class MainActivity : Activity() {
         val title = c.title?.takeIf { it.isNotBlank() } ?: c.msgs.lastOrNull()?.sender ?: "Conversation"
         AlertDialog.Builder(this).setTitle("Envoyer à $title ?").setMessage(spoken)
             .setPositiveButton("Envoyer") { _, _ ->
-                val sent = Bridge.reply(this, key, spoken)
+                val sent = Bridge.reply(this, key, spoken, fromCar = false)
                 Toast.makeText(this, if (sent) "Message envoyé" else "Échec de l'envoi", Toast.LENGTH_SHORT).show()
                 render()
             }.setNegativeButton("Annuler", null).show()

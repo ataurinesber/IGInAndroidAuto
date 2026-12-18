@@ -29,20 +29,35 @@ class Conv(val key: String, val id: Int) {
     var igReply: Notification.Action? = null
     var picture: Bitmap? = null                 // photo du groupe ou de la personne
     val avatars = HashMap<String, Bitmap>()     // photo de chaque expéditeur
+    val seen = LinkedHashSet<Msg>()
 }
 
 /** Ajoute m sauf doublon (déjà présent, ou même expéditeur + texte que le dernier). */
-fun appendIfNew(history: MutableList<Msg>, m: Msg, max: Int = 15): Boolean {
+fun appendIfNew(history: MutableList<Msg>, m: Msg, max: Int = 15, seen: MutableSet<Msg>? = null, fallback: Boolean = false): Boolean {
     val last = history.lastOrNull()
-    if (m in history || (last != null && last.sender == m.sender && last.text == m.text)) return false
-    history += m
+    val identities = seen ?: history.toMutableSet()
+    if (m in identities || (fallback && last != null && last.sender == m.sender && last.text == m.text)) return false
+    identities.add(m)
+    while (identities.size > 200) identities.remove(identities.first())
+    history.add(m)
+    history.sortBy { it.time }
     while (history.size > max) history.removeAt(0)
     return true
 }
 
-fun isReaction(text: String): Boolean = listOf(
-    "a réagi", "reacted", "a aimé un message", "a aimé votre message", "liked a message", "liked your message"
-).any { text.trim().startsWith(it, ignoreCase = true) }
+fun isEchoOfMine(history: List<Msg>, m: Msg): Boolean = m.sender == null && history.any {
+    it.sender == null && it.text == m.text && kotlin.math.abs(it.time - m.time) <= 5 * 60 * 1000L
+}
+
+fun isReaction(text: String): Boolean {
+    val before = "(?<![\\p{L}\\p{N}_])"
+    val after = "(?![\\p{L}\\p{N}_])"
+    val verbs = Regex("(?<![\\p{L}'])$before(?:a\\s+réagi|reacted|a\\s+aimé|liked)$after", RegexOption.IGNORE_CASE)
+    val targets = Regex("$before(?:(?:à|to)\\s+)?(?:votre|un|ton|your|a)\\s+message$after", RegexOption.IGNORE_CASE)
+    return verbs.findAll(text).any { v -> targets.findAll(text).any { t -> t.range.first >= v.range.last && t.range.first - v.range.last <= 40 } }
+}
+
+fun cleanForSpeech(text: String): String = text.replace(Regex("(?:https?://|www\\.)\\S+", RegexOption.IGNORE_CASE), "lien")
 
 // shortcut: état en mémoire, perdu si Android tue l'app ; persister si ça gêne en pratique.
 object Bridge {
@@ -54,7 +69,7 @@ object Bridge {
     const val ACTION_READ = "fr.igauto.READ"
 
     val convs = HashMap<String, Conv>()
-    private var nextId = 1
+    fun conv(key: String) = convs.getOrPut(key) { Conv(key, key.hashCode() and 0x1fffffff) }
 
     /** null = pas encore vu de message Instagram. */
     var lastIgHadReply: Boolean? = null
@@ -76,33 +91,42 @@ object Bridge {
         NotificationManagerCompat.from(ctx).cancelAll()
     }
 
-    fun conv(key: String) = convs.getOrPut(key) { Conv(key, nextId++) }
-
     fun markRead(ctx: Context, key: String) {
-        convs.remove(key)?.let { NotificationManagerCompat.from(ctx).cancel(it.id) }
+        convs[key]?.let { NotificationManagerCompat.from(ctx).cancel(it.id) }
     }
 
     /** Renvoie le texte dicté dans l'action « Répondre » de la notif Instagram d'origine. */
-    fun reply(ctx: Context, key: String, text: String): Boolean {
-        val c = convs[key] ?: return false
-        val a = c.igReply
+    fun reply(ctx: Context, key: String, text: String, fromCar: Boolean): Boolean {
+        Log.i("IgAuto", "réponse reçue longueur=${text.length} clé=$key")
+        val active = runCatching {
+            IgListener.instance?.activeNotifications?.firstOrNull { it.packageName == IG && IgListener.convKey(it) == key }
+        }.getOrNull()
+        if (convs[key] == null && active != null) IgListener.consume(active)
+        val c = conv(key)
+        val fresh = active?.notification?.actions?.firstOrNull { !it.remoteInputs.isNullOrEmpty() }
+        val a = fresh ?: c.igReply
+        Log.i("IgAuto", "action de réponse=${if (fresh != null) "fraîche" else if (a != null) "mémoire" else "aucune"}")
         val ok = a != null && try {
             val results = Bundle().apply { a.remoteInputs.forEach { putCharSequence(it.resultKey, text) } }
             val fill = Intent()
             android.app.RemoteInput.addResultsToIntent(a.remoteInputs, fill, results)
             a.actionIntent.send(ctx, 0, fill)
             true
-        } catch (e: PendingIntent.CanceledException) {
+        } catch (e: Exception) {
+            Log.i("IgAuto", "échec envoi", e)
             false
         }
+        if (ok) Log.i("IgAuto", "envoi réussi")
+        else if (a == null) Log.i("IgAuto", "échec envoi : aucune action de réponse disponible")
         c.msgs += Msg(null, if (ok) text else "⚠️ Non envoyé : $text", System.currentTimeMillis())
         while (c.msgs.size > 15) c.msgs.removeAt(0)
-        if (inCar(ctx)) post(ctx, c, silent = true)
+        if (fromCar || inCar(ctx)) post(ctx, c, silent = ok)
         return ok
     }
 
     @SuppressLint("MissingPermission") // vérifiée juste en dessous
     fun post(ctx: Context, c: Conv, silent: Boolean) {
+        if (c.msgs.isEmpty()) return
         if (Build.VERSION.SDK_INT >= 33 &&
             ctx.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
         ) return
@@ -117,14 +141,14 @@ object Bridge {
             .setConversationTitle(if (c.isGroup) c.title else null)
             .setGroupConversation(c.isGroup)
         c.msgs.forEach { m ->
-            style.addMessage(m.text, m.time, m.sender?.let { name ->
+            style.addMessage(cleanForSpeech(m.text), m.time, m.sender?.let { name ->
                 Person.Builder().setName(name).setIcon(c.avatars[name]?.let(IconCompat::createWithBitmap)).build()
             })
         }
 
         fun pi(action: String, code: Int, mutable: Boolean) = PendingIntent.getBroadcast(
             ctx, code,
-            Intent(ctx, ReplyReceiver::class.java).setAction(action).putExtra(EXTRA_KEY, c.key),
+            Intent(ctx, ReplyReceiver::class.java).setAction(action).setData(Uri.fromParts("igauto", c.key, null)).putExtra(EXTRA_KEY, c.key),
             PendingIntent.FLAG_UPDATE_CURRENT or
                 (if (mutable) PendingIntent.FLAG_MUTABLE else PendingIntent.FLAG_IMMUTABLE)
         )
@@ -140,7 +164,7 @@ object Bridge {
             .build()
 
         val open = ctx.packageManager.getLaunchIntentForPackage(IG)?.let {
-            PendingIntent.getActivity(ctx, 0, it, PendingIntent.FLAG_IMMUTABLE)
+            PendingIntent.getActivity(ctx, c.id, it.setData(Uri.fromParts("igauto", c.key, null)), PendingIntent.FLAG_IMMUTABLE)
         }
 
         nm.notify(
