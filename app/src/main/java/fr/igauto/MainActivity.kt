@@ -4,6 +4,7 @@ import android.Manifest
 import android.app.Activity
 import android.app.AlertDialog
 import android.content.ActivityNotFoundException
+import android.content.ComponentName
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Typeface
@@ -11,6 +12,7 @@ import android.os.Build
 import android.os.Bundle
 import android.os.PowerManager
 import android.provider.Settings
+import android.service.notification.NotificationListenerService
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.LinearLayout
@@ -52,6 +54,8 @@ class MainActivity : Activity() {
 
     override fun onResume() {
         super.onResume()
+        val listening = NotificationManagerCompat.getEnabledListenerPackages(this).contains(packageName)
+        if (listening && IgListener.instance == null) runCatching { NotificationListenerService.requestRebind(ComponentName(this, IgListener::class.java)) }
         render()
     }
 
@@ -60,11 +64,11 @@ class MainActivity : Activity() {
     private fun render() {
         steps.removeAllViews()
         section("Conversations")
-        val conversations = Bridge.convs.values.sortedByDescending { it.msgs.lastOrNull()?.time ?: 0L }
+        val conversations = Bridge.convs.values.filter { it.msgs.isNotEmpty() }.sortedByDescending { it.msgs.lastOrNull()?.time ?: 0L }
         if (conversations.isEmpty()) info("", "Aucune conversation pour l'instant. Elles s'affichent ici dès qu'un message Instagram arrive.")
         conversations.forEach { c ->
             val last = c.msgs.lastOrNull()
-            val title = c.title?.takeIf { it.isNotBlank() } ?: last?.sender ?: "Conversation"
+            val title = c.displayTitle()
             val line = LinearLayout(this).apply {
                 orientation = LinearLayout.HORIZONTAL
                 setPadding(0, dp(8), 0, dp(8))
@@ -112,6 +116,7 @@ class MainActivity : Activity() {
         info("ℹ️", "Dans Android Auto : Paramètres développeur → coche « Sources inconnues ».")
 
         section("État")
+        info(if (IgListener.instance != null) "✅" else "⏳", if (IgListener.instance != null) "Service de notifications actif." else "Service de notifications inactif.")
         info(
             if (Bridge.inCar(this)) "🚗" else "📱",
             if (Bridge.inCar(this)) "Connecté à Android Auto : les messages y sont envoyés."
@@ -122,6 +127,12 @@ class MainActivity : Activity() {
             true -> info("✅", "Réponse vocale : disponible.")
             false -> info("❌", "Réponse vocale : Instagram ne la propose pas sur ce téléphone.")
         }
+        section("Réglages")
+        steps.addView(android.widget.Switch(this).apply {
+            text = "Groupes en silencieux en voiture"
+            isChecked = getSharedPreferences("igauto", MODE_PRIVATE).getBoolean("mute_groups", false)
+            setOnCheckedChangeListener { _, checked -> getSharedPreferences("igauto", MODE_PRIVATE).edit().putBoolean("mute_groups", checked).apply() }
+        })
     }
 
     private fun startVoiceReply(key: String, title: String) {
@@ -151,7 +162,7 @@ class MainActivity : Activity() {
         if (resultCode != RESULT_OK) return
         val spoken = data?.getStringArrayListExtra("android.speech.extra.RESULTS")?.firstOrNull() ?: return
         val c = Bridge.convs[key] ?: return
-        val title = c.title?.takeIf { it.isNotBlank() } ?: c.msgs.lastOrNull()?.sender ?: "Conversation"
+        val title = c.displayTitle()
         AlertDialog.Builder(this).setTitle("Envoyer à $title ?").setMessage(spoken)
             .setPositiveButton("Envoyer") { _, _ ->
                 val sent = Bridge.reply(this, key, spoken, fromCar = false)

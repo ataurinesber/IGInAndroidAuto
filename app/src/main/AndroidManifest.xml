@@ -5,6 +5,7 @@
 
     <!-- Pour savoir si le téléphone est branché à Android Auto -->
     <queries>
+        <package android:name="com.instagram.android" />
         <provider android:authorities="androidx.car.app.connection" />
         <intent>
             <action android:name="android.speech.action.RECOGNIZE_SPEECH" />

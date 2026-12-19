@@ -11,6 +11,7 @@ import android.graphics.Bitmap
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.os.SystemClock
 import android.util.Log
 import androidx.core.app.NotificationChannelCompat
 import androidx.core.app.NotificationCompat
@@ -30,13 +31,20 @@ class Conv(val key: String, val id: Int) {
     var picture: Bitmap? = null                 // photo du groupe ou de la personne
     val avatars = HashMap<String, Bitmap>()     // photo de chaque expéditeur
     val seen = LinkedHashSet<Msg>()
+    val read = HashSet<Msg>()
+    var lastAlertAt = 0L
+    var lastReplyAt = 0L
+    var open: PendingIntent? = null
+
+    fun displayTitle(): String = title?.takeIf { it.isNotBlank() }
+        ?: msgs.lastOrNull { it.sender != null }?.sender ?: "Conversation"
 }
 
 /** Ajoute m sauf doublon (déjà présent, ou même expéditeur + texte que le dernier). */
 fun appendIfNew(history: MutableList<Msg>, m: Msg, max: Int = 15, seen: MutableSet<Msg>? = null, fallback: Boolean = false): Boolean {
     val last = history.lastOrNull()
     val identities = seen ?: history.toMutableSet()
-    if (m in identities || (fallback && last != null && last.sender == m.sender && last.text == m.text)) return false
+    if (m in identities || (fallback && last != null && last.sender == m.sender && last.text == m.text && kotlin.math.abs(m.time - last.time) <= 120_000L)) return false
     identities.add(m)
     while (identities.size > 200) identities.remove(identities.first())
     history.add(m)
@@ -53,11 +61,18 @@ fun isReaction(text: String): Boolean {
     val before = "(?<![\\p{L}\\p{N}_])"
     val after = "(?![\\p{L}\\p{N}_])"
     val verbs = Regex("(?<![\\p{L}'])$before(?:a\\s+réagi|reacted|a\\s+aimé|liked)$after", RegexOption.IGNORE_CASE)
-    val targets = Regex("$before(?:(?:à|to)\\s+)?(?:votre|un|ton|your|a)\\s+message$after", RegexOption.IGNORE_CASE)
+    val targets = Regex("$before(?:(?:à|to)\\s+)?(?:votre|ta|ton|un|une|your|a)\\s+(?:photo|vidéo|video|story|reel|publication|post|message)$after", RegexOption.IGNORE_CASE)
     return verbs.findAll(text).any { v -> targets.findAll(text).any { t -> t.range.first >= v.range.last && t.range.first - v.range.last <= 40 } }
 }
 
-fun cleanForSpeech(text: String): String = text.replace(Regex("(?:https?://|www\\.)\\S+", RegexOption.IGNORE_CASE), "lien")
+fun unreadForCar(msgs: List<Msg>, read: Set<Msg>): List<Msg> = msgs.filter { it !in read }
+fun shouldAlert(lastAlertAt: Long, now: Long): Boolean = now - lastAlertAt >= 15_000L
+
+fun cleanForSpeech(text: String): String {
+    val urls = Regex("(?i)(?:https?://)?(?:www\\.)?instagram\\.com/reel/[^\\s]+|https?://[^\\s]+|www\\.[^\\s]+|\\b(?:[\\p{L}\\p{N}-]+\\.)+[a-z]{2,}(?:/[^\\s]*)")
+    val linked = urls.replace(text) { if (it.value.matches(Regex("(?i)(?:https?://)?(?:www\\.)?instagram\\.com/reel/.*"))) "un reel" else "lien" }
+    return Regex("(\\p{So}(?:\\uFE0F)?)(?:\\s*\\1)+").replace(linked) { it.groupValues[1] }
+}
 
 // shortcut: état en mémoire, perdu si Android tue l'app ; persister si ça gêne en pratique.
 object Bridge {
@@ -69,7 +84,15 @@ object Bridge {
     const val ACTION_READ = "fr.igauto.READ"
 
     val convs = HashMap<String, Conv>()
-    fun conv(key: String) = convs.getOrPut(key) { Conv(key, key.hashCode() and 0x1fffffff) }
+    fun idFor(key: String) = key.hashCode() and 0x1fffffff
+    fun conv(key: String): Conv {
+        val c = convs.getOrPut(key) { Conv(key, idFor(key)) }
+        while (convs.size > 30) {
+            val oldest = convs.values.filter { it.key != key }.minByOrNull { it.msgs.lastOrNull()?.time ?: 0L } ?: break
+            convs.remove(oldest.key)
+        }
+        return c
+    }
 
     /** null = pas encore vu de message Instagram. */
     var lastIgHadReply: Boolean? = null
@@ -92,7 +115,12 @@ object Bridge {
     }
 
     fun markRead(ctx: Context, key: String) {
-        convs[key]?.let { NotificationManagerCompat.from(ctx).cancel(it.id) }
+        NotificationManagerCompat.from(ctx).cancel(idFor(key))
+        convs[key]?.let { c ->
+            c.read.addAll(c.msgs)
+            c.read.retainAll(c.msgs.toSet())
+            c.lastAlertAt = 0L
+        }
     }
 
     /** Renvoie le texte dicté dans l'action « Répondre » de la notif Instagram d'origine. */
@@ -118,15 +146,23 @@ object Bridge {
         }
         if (ok) Log.i("IgAuto", "envoi réussi")
         else if (a == null) Log.i("IgAuto", "échec envoi : aucune action de réponse disponible")
-        c.msgs += Msg(null, if (ok) text else "⚠️ Non envoyé : $text", System.currentTimeMillis())
+        if (ok) {
+            val reply = Msg(null, text, System.currentTimeMillis())
+            c.msgs += reply
+            c.read.addAll(c.msgs.filter { it != reply })
+            c.read.retainAll(c.msgs.toSet())
+            c.lastAlertAt = 0L
+        }
+        c.lastReplyAt = SystemClock.elapsedRealtime()
         while (c.msgs.size > 15) c.msgs.removeAt(0)
-        if (fromCar || inCar(ctx)) post(ctx, c, silent = ok)
+        if (fromCar || inCar(ctx)) post(ctx, c, silent = ok, error = if (ok) null else "Message non envoyé : « $text ». Réessaie.")
         return ok
     }
 
     @SuppressLint("MissingPermission") // vérifiée juste en dessous
-    fun post(ctx: Context, c: Conv, silent: Boolean) {
-        if (c.msgs.isEmpty()) return
+    fun post(ctx: Context, c: Conv, silent: Boolean, error: String? = null) {
+        val visible = unreadForCar(c.msgs, c.read)
+        if (visible.isEmpty() && error == null) return
         if (Build.VERSION.SDK_INT >= 33 &&
             ctx.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
         ) return
@@ -140,11 +176,12 @@ object Bridge {
         val style = NotificationCompat.MessagingStyle(Person.Builder().setName("Moi").build())
             .setConversationTitle(if (c.isGroup) c.title else null)
             .setGroupConversation(c.isGroup)
-        c.msgs.forEach { m ->
-            style.addMessage(cleanForSpeech(m.text), m.time, m.sender?.let { name ->
-                Person.Builder().setName(name).setIcon(c.avatars[name]?.let(IconCompat::createWithBitmap)).build()
-            })
+        val people = HashMap<String, Person>()
+        visible.forEach { m ->
+            val person = m.sender?.let { name -> people.getOrPut(name) { Person.Builder().setName(name).setIcon(c.avatars[name]?.let(IconCompat::createWithBitmap)).build() } }
+            style.addMessage(cleanForSpeech(m.text), m.time, person)
         }
+        error?.let { style.addMessage(it, System.currentTimeMillis(), Person.Builder().setName("IGInAndroidAuto").build()) }
 
         fun pi(action: String, code: Int, mutable: Boolean) = PendingIntent.getBroadcast(
             ctx, code,
@@ -163,8 +200,8 @@ object Bridge {
             .setShowsUserInterface(false)
             .build()
 
-        val open = ctx.packageManager.getLaunchIntentForPackage(IG)?.let {
-            PendingIntent.getActivity(ctx, c.id, it.setData(Uri.fromParts("igauto", c.key, null)), PendingIntent.FLAG_IMMUTABLE)
+        val open = c.open ?: ctx.packageManager.getLaunchIntentForPackage(IG)?.let {
+            PendingIntent.getActivity(ctx, c.id, it, PendingIntent.FLAG_IMMUTABLE)
         }
 
         nm.notify(
