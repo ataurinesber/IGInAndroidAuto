@@ -1,0 +1,18 @@
+# Je coupe la voiture pour un rendez-vous, des messages arrivent (dont un lu sur le téléphone) puis je repars : aucun bip à la reprise, rien de perdu, rien de relu
+voiture branchée
+insta Chloé: Tu rentres pour dîner ?
+écouter Chloé
+voiture débranchée
+insta Marc: Passe signer le bon
+insta Marc lu ailleurs
+insta Maman: Appelle-moi ce soir
+insta Chloé: Prends du pain aussi
+voiture branchée
+écouter Chloé
+écouter Maman
+vérifier 1 alerte
+vérifier entendu 1 fois "Tu rentres pour dîner"
+vérifier entendu 1 fois "Prends du pain aussi"
+vérifier entendu 1 fois "Appelle-moi ce soir"
+vérifier jamais entendu "Passe signer le bon"
+vérifier pas de carte Marc

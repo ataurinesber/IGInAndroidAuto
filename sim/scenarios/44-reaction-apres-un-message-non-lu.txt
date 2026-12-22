@@ -1,0 +1,10 @@
+# Ma moitié pose une question puis réagit à un ancien message plus de 15 s après : la réaction ne doit pas sonner pour rien ni bloquer ma réponse
+voiture branchée
+insta Chloé: On mange chez mes parents ?
+attendre 16
+insta Chloé réagit ❤️
+écouter Chloé
+répondre Chloé: Oui avec plaisir
+vérifier 1 alerte
+vérifier entendu 1 fois "chez mes parents"
+vérifier envoyé 1 fois Chloé: "Oui avec plaisir"

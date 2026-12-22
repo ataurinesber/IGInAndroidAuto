@@ -1,0 +1,7 @@
+# L'annonce « voiture branchée » est ratée : les messages doivent quand même arriver, et s'arrêter après débranchement.
+voiture débranchée
+insta Tom: Avant
+voiture branchée sans signal
+insta Léa: Coucou
+vérifier carte Léa
+vérifier 1 alertes

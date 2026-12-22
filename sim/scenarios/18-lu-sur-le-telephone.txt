@@ -1,0 +1,6 @@
+# Lu sur le téléphone : la voiture oublie le message.
+voiture branchée
+insta Léa: Salut
+insta Léa lu ailleurs
+attendre 3
+vérifier pas de carte Léa

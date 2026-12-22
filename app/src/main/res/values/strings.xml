@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- En voiture -->
+    <string name="me">Me</string>
+    <string name="says">%1$s: %2$s</string>
+    <string name="photo">Photo</string>
+    <string name="voice_message">Voice message</string>
+    <string name="video">Video</string>
+    <string name="attachment">Attachment</string>
+    <string name="link">link</string>
+    <string name="reel">a reel</string>
+    <string name="reply">Reply</string>
+    <string name="mark_as_read">Mark as read</string>
+    <string name="channel">Instagram messages (Android Auto)</string>
+    <string name="not_sent">Message to %1$s not sent: “%2$s”. Try again.</string>
+    <string name="quick_replies">👍\n❤️\nOn my way!\nI\'m driving, I\'ll reply later.\nOK</string>
+    <string name="car_empty">No Instagram messages yet.</string>
+    <string name="car_sent">Sent: %s</string>
+    <string name="send_failed">Could not send the message</string>
+    <string name="test_message">This is a test message. If you can hear it, everything works. You can reply to it.</string>
+
+    <!-- Sur le téléphone -->
+    <string name="subtitle">Your Instagram DMs in Android Auto, with voice replies.</string>
+    <string name="setup">One-time setup</string>
+    <string name="setup_done">All permissions granted</string>
+    <string name="done">Done: %s</string>
+    <string name="todo">To do: %s</string>
+    <string name="step_notify">Show messages in Android Auto</string>
+    <string name="allow">Allow</string>
+    <string name="step_listen">Read Instagram notifications</string>
+    <string name="open_settings">Open settings</string>
+    <string name="step_listen_hint">Option grayed out? Open the app info, then ⋮ at the top right → “Allow restricted settings”.</string>
+    <string name="open_app_info">Open app info</string>
+    <string name="step_battery">Keep running in the background</string>
+    <string name="step_unknown_sources">In Android Auto: tap “Version” 10 times, then ⋮ → Developer settings → check “Unknown sources”.</string>
+    <string name="open_car_settings">Open Android Auto settings</string>
+    <string name="conversations">Conversations</string>
+    <string name="conversations_empty">No conversations yet. They show up here as soon as an Instagram message arrives.</string>
+    <string name="conversations_hint">Tap a conversation to dictate a message.</string>
+    <string name="bell_hint">🔔 silences a group in the car.</string>
+    <string name="unread">Unread. %s</string>
+    <string name="status">Status</string>
+    <string name="service_on">Notification service running.</string>
+    <string name="service_off">Notification service stopped.</string>
+    <string name="in_car">Connected to Android Auto: messages are sent to the car.</string>
+    <string name="not_in_car">Not in the car: IGInAndroidAuto stays quiet, so you don\'t get every notification twice.</string>
+    <string name="reply_unknown">Voice replies: waiting for an Instagram message to check.</string>
+    <string name="reply_yes">Voice replies: available.</string>
+    <string name="reply_no">Voice replies: Instagram does not offer them on this phone.</string>
+    <string name="send_test">Send a test message to the car</string>
+    <string name="test_sent">Test message sent to the car</string>
+    <string name="test_needs_car">Connect your phone to Android Auto first.</string>
+    <string name="settings">Settings</string>
+    <string name="mute_groups">Keep all groups silent in the car</string>
+    <string name="group_rings">%s rings in the car. Tap to silence it.</string>
+    <string name="group_silent">%s is silent in the car. Tap to let it ring.</string>
+    <string name="edit_quick_replies">Edit quick replies</string>
+    <string name="edit_quick_replies_hint">One reply per line, 6 at most. Leave empty to restore the original ones.</string>
+    <string name="save">Save</string>
+    <string name="cannot_reply">Instagram doesn\'t allow replies in this conversation.</string>
+    <string name="dictate">Message to %s</string>
+    <string name="no_dictation">Voice input is not available</string>
+    <string name="send_to">Send to %s?</string>
+    <string name="send">Send</string>
+    <string name="message_sent">Message sent</string>
+</resources>

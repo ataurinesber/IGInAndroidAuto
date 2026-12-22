@@ -1,0 +1,13 @@
+# Elle réagit à ma réponse plus de 15 s après : je le vois sur l'écran, sans sonnerie ni carte à laquelle répondre.
+voiture branchée
+insta Chloé: Tu es parti ?
+écouter Chloé
+répondre Chloé: Oui j'arrive
+insta écho compte
+attendre 16
+insta Chloé réagit ❤️
+écran ouvre
+vérifier 1 alerte
+vérifier pas de carte Chloé
+vérifier écran "Chloé"
+vérifier jamais entendu "Oui j'arrive"

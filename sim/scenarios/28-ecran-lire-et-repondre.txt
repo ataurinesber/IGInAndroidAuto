@@ -1,0 +1,11 @@
+# Depuis l'écran de l'appli : écouter, répondre, puis plus rien à répondre.
+voiture branchée
+insta Léa: On se voit à 18 h ?
+écran ouvre
+écran écoute Léa
+écran répond Léa: Parfait
+attendre 1
+vérifier envoyé 1 fois Léa: "Parfait"
+vérifier jamais entendu "Parfait"
+écran répond Léa: encore
+vérifier envoyé 1 fois Léa: "Parfait"

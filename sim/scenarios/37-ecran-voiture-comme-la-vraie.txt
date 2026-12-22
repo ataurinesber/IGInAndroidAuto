@@ -1,0 +1,15 @@
+# Écran ouvert dans une voiture comme la vraie : chaque nouvelle conversation passe en tête, rien n'est coupé.
+voiture branchée
+insta Léa: un
+écran ouvre
+insta Tom: deux
+insta Zoé: trois
+insta Max: quatre
+insta Eva: cinq
+insta Luc: six
+insta Ana: sept
+insta Noé: huit
+attendre 1
+vérifier écran "Léa"
+vérifier écran "Noé"
+vérifier jamais vu "✂️"

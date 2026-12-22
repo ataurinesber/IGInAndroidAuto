@@ -1,0 +1,23 @@
+# Je réponds d'affilée à deux clients et ma moitié pendant qu'un client répond encore : chaque réponse part au bon endroit et rien n'est relu
+voiture branchée
+insta Marc: Devis validé ?
+insta Julie: On décale à 15 h ?
+insta Chloé: Tu rentres tôt ?
+écouter Marc
+répondre Marc: Oui, je t'envoie ça
+insta écho compte
+écouter Julie
+répondre Julie: OK pour 15 h
+insta écho annule
+insta Marc: Parfait merci
+écouter Chloé
+répondre Chloé: Vers 19 h
+écouter Marc
+vérifier envoyé 1 fois Marc: "Oui, je t'envoie ça"
+vérifier envoyé 1 fois Julie: "OK pour 15 h"
+vérifier envoyé 1 fois Chloé: "Vers 19 h"
+vérifier entendu 1 fois "Devis validé"
+vérifier entendu 1 fois "Parfait merci"
+vérifier jamais entendu "Oui, je t'envoie ça"
+vérifier jamais entendu "OK pour 15 h"
+vérifier jamais entendu "Vers 19 h"

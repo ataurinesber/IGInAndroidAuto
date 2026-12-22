@@ -1,0 +1,11 @@
+# Instagram envoie une notification sans le format messagerie : elle passe quand même.
+voiture branchée
+insta sans style
+insta Léa: Salut
+insta Léa: Tu dors ?
+vérifier carte Léa
+écouter Léa
+vérifier entendu 1 fois "Salut"
+vérifier entendu 1 fois "Tu dors ?"
+répondre Léa: Non
+vérifier envoyé 1 fois Léa: "Non"

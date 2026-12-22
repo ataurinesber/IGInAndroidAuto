@@ -1,0 +1,9 @@
+# Le téléphone ferme l'appli avant qu'un message arrive : il passe quand même.
+voiture branchée
+tuer l'appli
+attendre 16
+insta Léa: I'm outside.
+vérifier carte Léa
+vérifier 1 alerte
+écouter Léa
+vérifier entendu 1 fois "I'm outside."

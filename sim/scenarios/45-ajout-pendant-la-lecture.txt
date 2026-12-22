@@ -1,0 +1,12 @@
+# Un client précise sa demande pendant que la voiture lit son premier message, je réponds aussitôt puis je réécoute : son ajout ne doit pas être effacé par ma réponse
+voiture branchée
+insta Marc: Tu as le devis ?
+écouter longuement Marc
+insta Marc: Ajoute aussi la livraison
+répondre Marc: Oui je l'envoie
+insta écho compte
+écouter Marc
+vérifier entendu 1 fois "Tu as le devis"
+vérifier entendu 1 fois "Ajoute aussi la livraison"
+vérifier jamais entendu "Oui je l'envoie"
+vérifier envoyé 1 fois Marc: "Oui je l'envoie"

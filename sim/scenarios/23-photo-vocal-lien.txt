@@ -1,0 +1,14 @@
+# Contenus sans texte et liens : une phrase courte, jamais une adresse épelée.
+voiture branchée
+insta Léa envoie photo
+insta Léa envoie vocal
+insta Léa: regarde https://www.instagram.com/reel/AbC123/?igsh=xyz
+insta Léa: ok.merci.beaucoup
+insta Léa: 😂😂😂😂
+écouter Léa
+vérifier entendu "Photo"
+vérifier entendu "vocal"
+vérifier entendu "reel"
+vérifier jamais entendu "igsh"
+vérifier entendu "ok.merci.beaucoup"
+vérifier jamais entendu "😂😂"

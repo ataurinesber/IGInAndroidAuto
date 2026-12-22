@@ -1,0 +1,10 @@
+# L'appli redémarre : un message déjà entendu ne doit pas revenir.
+voiture branchée
+insta Léa: Un
+écouter Léa
+tuer l'appli
+attendre 3
+insta Léa: Deux
+écouter Léa
+vérifier entendu 1 fois "Un"
+vérifier entendu 1 fois "Deux"

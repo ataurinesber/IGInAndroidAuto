@@ -1,0 +1,12 @@
+# Instagram refuse la réponse : je dois être prévenu et pouvoir recommencer.
+voiture branchée
+insta Léa: Salut
+écouter Léa
+insta Léa bouton mort
+répondre Léa: Coucou
+attendre 1
+vérifier rien envoyé
+vérifier carte Léa
+vérifier 2 alertes
+écouter Léa
+vérifier entendu "Coucou"

@@ -1,0 +1,10 @@
+# Après une réponse rapide, on ne me propose plus de répondre à mon propre message.
+voiture branchée
+insta Léa: Tu arrives ?
+écran ouvre
+écran appuie Léa
+écran appuie 👍
+écran répond Léa: J'arrive
+vérifier envoyé 1 fois Léa: "👍"
+vérifier envoyé 0 fois Léa: "J'arrive"
+vérifier pas de carte Léa

@@ -1,0 +1,12 @@
+# Un message arrive pendant que je dicte : il ne doit pas être perdu.
+voiture branchée
+insta Léa: Tu viens ce soir ?
+écouter Léa
+insta Léa: Ah, et ramène du pain
+répondre Léa: Oui, j'arrive
+attendre 2
+vérifier envoyé 1 fois Léa: "Oui, j'arrive"
+vérifier carte Léa
+écouter Léa
+vérifier entendu 1 fois "Ah, et ramène du pain"
+vérifier entendu 1 fois "Tu viens ce soir ?"

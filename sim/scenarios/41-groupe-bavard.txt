@@ -1,0 +1,11 @@
+# Un de mes groupes d'amis enchaîne les messages : un bip par salve espacée d'au moins 15 s, puis tout est lu une seule fois sans rien perdre
+voiture branchée
+insta Tom dans Potins: On mange où ?
+insta Sara dans Potins: Pizza ?
+attendre 16
+insta Luc dans Potins: Plutôt burgers
+écouter Potins
+vérifier 2 alertes
+vérifier entendu 1 fois "On mange où"
+vérifier entendu 1 fois "Pizza"
+vérifier entendu 1 fois "Plutôt burgers"

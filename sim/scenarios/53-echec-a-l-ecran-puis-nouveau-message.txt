@@ -1,0 +1,12 @@
+# Ma réponse échoue depuis l'écran, puis le client réécrit : je suis prévenu, je peux répondre au nouveau message et rien n'est perdu.
+voiture branchée
+insta Marc: On confirme 14 h ?
+insta Marc bouton mort
+écran ouvre
+écran répond Marc: Oui parfait
+insta Marc: Tu me confirmes ?
+écouter Marc
+répondre Marc: Oui 14 h
+vérifier vu "non envoyé"
+vérifier entendu 1 fois "Tu me confirmes"
+vérifier envoyé 1 fois Marc: "Oui 14 h"

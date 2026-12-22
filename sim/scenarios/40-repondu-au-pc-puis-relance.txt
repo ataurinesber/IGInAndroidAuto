@@ -1,0 +1,10 @@
+# Je réponds à ma moitié sur PC juste avant de démarrer, puis elle me relance en route : je ne veux entendre que le nouveau message, avec un seul bip
+insta Chloé: Tu prends du pain ?
+insta moi à Chloé: Oui j'en prends
+voiture branchée
+insta Chloé: Prends-en deux baguettes
+écouter Chloé
+vérifier 1 alerte
+vérifier entendu 1 fois "deux baguettes"
+vérifier jamais entendu "du pain"
+vérifier jamais entendu "j'en prends"

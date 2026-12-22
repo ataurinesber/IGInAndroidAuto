@@ -24,6 +24,7 @@
     p, li { color: var(--muted); }
     a { color: var(--link); }
     a:focus-visible, summary:focus-visible { outline: 3px solid #8b5cf6; outline-offset: 4px; border-radius: 4px; }
+    .shot { display: block; width: min(100%, 420px); height: auto; margin: 1.5rem auto; border-radius: 16px; }
     .download { display: inline-block; margin: 1rem 0; padding: .85rem 1.4rem; border-radius: 12px; background: linear-gradient(110deg, #6d28d9, #c2410c); color: #fff; font-weight: 700; text-decoration: none; }
     .download:hover { filter: brightness(1.08); }
     .card { padding: .2rem 1.2rem 1rem; border: 1px solid var(--border); border-radius: 16px; background: var(--card); }
@@ -70,7 +71,7 @@
       {
         "@type": "Question",
         "name": "Est-ce que l'appli est gratuite et sûre ?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Oui, IGInAndroidAuto est gratuite, et son code source est public sur GitHub. Elle n'a aucune permission Internet : rien ne quitte ton téléphone." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Oui, IGInAndroidAuto est gratuite, et son code source est public sur GitHub. Elle n'a aucune permission Internet : elle n'envoie rien elle-même, ta réponse part par Instagram." }
       }
     ]
   }
@@ -89,19 +90,22 @@
       <h2 id="features">Ce que fait l'appli</h2>
       <ul>
         <li>Affiche dans Android Auto les notifications de messages privés Instagram reçues pendant que l'appli est active.</li>
-        <li>L'Assistant Google lit les messages et tu peux répondre à la voix.</li>
-        <li>Sur le téléphone, tu peux dicter un message dans une conversation reçue, vérifier le texte et l'envoyer.</li>
-        <li>Aucune donnée ne quitte le téléphone et l'appli n'a pas accès à Internet.</li>
+        <li>L'Assistant Google lit les messages et tu peux répondre à la voix ou envoyer une réponse rapide (« J'arrive ! », 👍…).</li>
+        <li>Sur l'écran de la voiture, une liste montre tes conversations et les réactions à tes messages.</li>
+        <li>Sur le téléphone, tu peux dicter un message dans une conversation reçue, vérifier le texte et l'envoyer. Tu peux aussi rendre un groupe silencieux en voiture.</li>
+        <li>L'appli n'a pas accès à Internet : elle n'envoie rien elle-même, ta réponse part par Instagram.</li>
       </ul>
-      <p>Les vocaux et photos ne sont pas disponibles, les réactions sont ignorées et les conversations en mémoire sont perdues si Android ferme l'appli. Pour répondre, la notification Instagram doit proposer le bouton « Répondre ».</p>
+      <img class="shot" src="android-auto.png" width="770" height="700" loading="lazy" alt="Les conversations Instagram dans Android Auto, avec pour chacune un bouton Lire tout haut, une réponse proposée et un bouton de réponses rapides">
+      <p>Les vocaux et photos ne sont pas disponibles. Pour répondre, la notification Instagram doit proposer le bouton « Répondre », ce qui n'est pas le cas des réactions. Si Android ferme l'appli, elle retrouve les conversations dont la notification Instagram est encore affichée.</p>
     </section>
 
     <section aria-labelledby="installation">
       <h2 id="installation">Installation</h2>
       <ol>
         <li>Télécharge l'APK et ouvre-le sur ton téléphone, ou installe-le depuis un PC avec <code>adb install IGInAndroidAuto.apk</code>.</li>
-        <li>Ouvre IGInAndroidAuto et suis la liste « À faire une fois » : autorise les notifications, active l'accès aux notifications pour IGInAndroidAuto et choisis « Ne pas optimiser » pour la batterie. Sur Android 13 et plus, si l'accès est grisé, autorise les paramètres restreints dans les réglages de l'appli.</li>
+        <li>Ouvre IGInAndroidAuto et suis la liste « À faire une fois » : autorise les notifications, active l'accès aux notifications pour IGInAndroidAuto et autorise l'appli à rester active en arrière-plan. Sur Android 13 et plus, si l'accès est grisé, touche « Ouvrir les infos de l'appli », puis ⋮ et « Autoriser les paramètres restreints ».</li>
         <li>Dans Android Auto, ouvre les paramètres développeur et coche « Sources inconnues ». Pour les afficher, touche 10 fois « Version » en bas des paramètres Android Auto.</li>
+        <li>Branche le téléphone à la voiture et touche « Envoyer un message de test à la voiture » pour vérifier que tout marche.</li>
       </ol>
     </section>
 
@@ -122,14 +126,14 @@
         </details>
         <details>
           <summary>Est-ce que l'appli est gratuite et sûre ?</summary>
-          <p>Oui, IGInAndroidAuto est gratuite, et son code source est public sur GitHub. Elle n'a aucune permission Internet : rien ne quitte ton téléphone.</p>
+          <p>Oui, IGInAndroidAuto est gratuite, et son code source est public sur GitHub. Elle n'a aucune permission Internet : elle n'envoie rien elle-même, ta réponse part par Instagram.</p>
         </details>
       </div>
     </section>
 
     <section lang="en" aria-labelledby="english">
       <h2 id="english">Instagram DMs on Android Auto</h2>
-      <p>IGInAndroidAuto brings Instagram DM notifications to Android Auto, where Google Assistant can read them aloud. You can reply by voice when the Instagram notification includes a Reply button. Voice messages and photos are not available.</p>
+      <p>IGInAndroidAuto brings Instagram DM notifications to Android Auto, where Google Assistant can read them aloud. You can reply by voice or with a quick reply when the Instagram notification includes a Reply button. The app is in English and French. Voice messages and photos are not available.</p>
       <p><a href="https://github.com/ataurinesber/IGInAndroidAuto/releases/latest">Download the APK</a></p>
     </section>
 

@@ -1,0 +1,31 @@
+# Vingt messages non lus dans un groupe et un roman : tout est lu, rien ne plante, ni la carte ni l'écran.
+voiture branchée
+insta Sara dans Promo: message numéro 01
+insta Luc dans Promo: message numéro 02
+insta Emma dans Promo: message numéro 03
+insta Tom dans Promo: message numéro 04
+insta Sara dans Promo: message numéro 05
+insta Luc dans Promo: message numéro 06
+insta Emma dans Promo: message numéro 07
+insta Tom dans Promo: message numéro 08
+insta Sara dans Promo: message numéro 09
+insta Luc dans Promo: message numéro 10
+insta Emma dans Promo: message numéro 11
+insta Tom dans Promo: message numéro 12
+insta Sara dans Promo: message numéro 13
+insta Luc dans Promo: message numéro 14
+insta Emma dans Promo: message numéro 15
+insta Tom dans Promo: message numéro 16
+insta Sara dans Promo: message numéro 17
+insta Luc dans Promo: message numéro 18
+insta Emma dans Promo: message numéro 19
+insta Tom dans Promo: message numéro 20
+insta Zoé: phrase numéro 1 de mon très long message phrase numéro 2 de mon très long message phrase numéro 3 de mon très long message phrase numéro 4 de mon très long message phrase numéro 5 de mon très long message phrase numéro 6 de mon très long message phrase numéro 7 de mon très long message phrase numéro 8 de mon très long message phrase numéro 9 de mon très long message phrase numéro 10 de mon très long message phrase numéro 11 de mon très long message phrase numéro 12 de mon très long message phrase numéro 13 de mon très long message phrase numéro 14 de mon très long message phrase numéro 15 de mon très long message phrase numéro 16 de mon très long message phrase numéro 17 de mon très long message phrase numéro 18 de mon très long message phrase numéro 19 de mon très long message phrase numéro 20 de mon très long message phrase numéro 21 de mon très long message phrase numéro 22 de mon très long message phrase numéro 23 de mon très long message phrase numéro 24 de mon très long message phrase numéro 25 de mon très long message phrase numéro 26 de mon très long message phrase numéro 27 de mon très long message phrase numéro 28 de mon très long message phrase numéro 29 de mon très long message phrase numéro 30 de mon très long message phrase numéro 31 de mon très long message phrase numéro 32 de mon très long message phrase numéro 33 de mon très long message phrase numéro 34 de mon très long message phrase numéro 35 de mon très long message phrase numéro 36 de mon très long message phrase numéro 37 de mon très long message phrase numéro 38 de mon très long message phrase numéro 39 de mon très long message phrase numéro 40 de mon très long message
+écran ouvre
+vérifier écran "Promo"
+écouter Promo
+vérifier entendu 1 fois "message numéro 01"
+vérifier entendu 1 fois "message numéro 20"
+écran écoute Zoé
+vérifier entendu 1 fois "phrase numéro 40"
+vérifier aucune carte

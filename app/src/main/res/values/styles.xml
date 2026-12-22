@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="AppTheme" parent="@android:style/Theme.DeviceDefault.Light.NoActionBar">
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:textViewStyle">@style/Text</item>
+    </style>
+    <!-- Le gris d'Android par défaut est trop pâle : contraste 3,7, minimum conseillé 4,5. -->
+    <style name="Text" parent="@android:style/Widget.DeviceDefault.TextView">
+        <item name="android:textColor">?android:attr/textColorPrimary</item>
+    </style>
+</resources>

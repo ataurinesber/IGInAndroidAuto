@@ -1,0 +1,9 @@
+voiture branchée
+insta écho compte
+insta Alice: Salut !
+écouter Alice
+répondre Alice: Oui, j'arrive.
+vérifier entendu 1 fois "Salut !"
+vérifier envoyé 1 fois Alice: "Oui, j'arrive."
+vérifier jamais entendu "Oui, j'arrive."
+vérifier pas de carte Alice

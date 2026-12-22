@@ -1,0 +1,5 @@
+# Android 15 et plus peut masquer un message qui contient un code.
+voiture branchée
+insta Léa: Ton code est 458213
+écouter Léa
+vérifier entendu "458213"

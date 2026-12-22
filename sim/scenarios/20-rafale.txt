@@ -1,0 +1,10 @@
+# Trois messages coup sur coup : un seul bip, tout est lu.
+voiture branchée
+insta Léa: Alors
+insta Léa: Pour demain
+insta Léa: On dit 14 h ?
+vérifier 1 alertes
+écouter Léa
+vérifier entendu 1 fois "Alors"
+vérifier entendu 1 fois "Pour demain"
+vérifier entendu 1 fois "On dit 14 h ?"

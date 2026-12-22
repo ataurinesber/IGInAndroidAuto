@@ -1,0 +1,8 @@
+# Je ferme l'écran de l'appli pour revenir au GPS : les messages suivants arrivent quand même.
+voiture branchée
+écran ouvre
+écran ferme
+insta Jamie: Can you pick me up at eight?
+vérifier carte Jamie
+écouter Jamie
+vérifier entendu 1 fois "Can you pick me up at eight?"

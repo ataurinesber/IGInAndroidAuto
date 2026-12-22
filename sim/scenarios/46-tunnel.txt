@@ -1,0 +1,10 @@
+# La voiture se déconnecte puis se reconnecte (tunnel, câble) : le message reçu entre-temps n'est ni perdu ni en double.
+voiture branchée
+insta Léa: Tu es où ?
+voiture débranchée
+insta Léa: On t'attend devant
+voiture branchée
+écouter Léa
+vérifier entendu 1 fois "Tu es où"
+vérifier entendu 1 fois "On t'attend devant"
+vérifier 1 alerte

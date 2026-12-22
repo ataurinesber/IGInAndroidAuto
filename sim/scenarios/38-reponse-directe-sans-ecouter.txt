@@ -1,0 +1,10 @@
+# J'écoute, je réponds ; elle réécrit aussitôt, je touche « Répondre » sans réécouter : sa question ne doit pas revenir.
+voiture branchée
+insta Léa: Tu viens ?
+écouter Léa
+répondre Léa: Oui
+insta Léa: À quelle heure ?
+répondre Léa: Vingt heures
+attendre 1
+vérifier envoyé 1 fois Léa: "Vingt heures"
+vérifier pas de carte Léa

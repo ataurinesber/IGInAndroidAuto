@@ -1,0 +1,9 @@
+# J'ai répondu depuis mon ordinateur : rien à lire, et la conversation n'est plus en attente.
+voiture branchée
+insta Léa: T'es où ?
+insta moi à Léa: J'arrive dans 5 minutes
+attendre 2
+vérifier 1 alertes
+vérifier pas de carte Léa
+écouter Léa
+vérifier jamais entendu "J'arrive dans 5 minutes"

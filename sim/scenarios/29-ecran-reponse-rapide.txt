@@ -1,0 +1,10 @@
+# Réponse rapide depuis l'écran, puis retour à la liste.
+voiture branchée
+insta Léa: Tu arrives ?
+écran ouvre
+écran appuie Léa
+vérifier écran "J'arrive !"
+écran appuie J'arrive !
+attendre 1
+vérifier envoyé 1 fois Léa: "J'arrive !"
+vérifier écran "Léa"

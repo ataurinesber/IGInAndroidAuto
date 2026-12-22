@@ -1,0 +1,8 @@
+# Une vraie phrase qui ressemble à une réaction : on doit pouvoir y répondre.
+voiture branchée
+insta Tom: Ma mère a aimé ta photo de vacances, c'était où ?
+vérifier carte Tom
+écouter Tom
+répondre Tom: En Bretagne !
+attendre 1
+vérifier envoyé 1 fois Tom: "En Bretagne !"

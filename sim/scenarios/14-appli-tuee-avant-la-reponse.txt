@@ -1,0 +1,8 @@
+# Android tue l'appli entre la lecture et la réponse : la réponse doit partir quand même, une seule fois.
+voiture branchée
+insta Léa: Tu es là ?
+écouter Léa
+tuer l'appli
+répondre Léa: Oui, je suis là
+attendre 4
+vérifier envoyé 1 fois Léa: "Oui, je suis là"

@@ -1,0 +1,8 @@
+# Une réaction seule : on la voit sans pouvoir y répondre.
+voiture branchée
+écran ouvre
+insta Léa réagit ❤️
+attendre 1
+vérifier écran "réagi ❤️"
+écran répond Léa: test
+vérifier rien envoyé

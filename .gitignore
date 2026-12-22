@@ -3,4 +3,5 @@ build/
 .kotlin/
 local.properties
 art/
+sim/transcriptions/
 *.apk

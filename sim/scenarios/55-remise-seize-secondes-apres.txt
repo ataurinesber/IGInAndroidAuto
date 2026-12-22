@@ -1,0 +1,9 @@
+# Instagram remet la même notification 16 s plus tard : ni deuxième sonnerie, ni double lecture.
+voiture branchée
+insta Marc: Tu passes à 16 h ?
+attendre 16
+insta Marc reposte
+écouter Marc
+vérifier 1 alerte
+vérifier entendu 1 fois "Tu passes à 16 h"
+vérifier pas de carte Marc

@@ -1,0 +1,10 @@
+# La même personne m'écrit en privé et dans un groupe : ma réponse part dans la conversation choisie.
+voiture branchée
+insta Alex: Tu peux m'appeler ?
+insta Alex dans Famille: On part à quelle heure ?
+écran ouvre
+écran répond Famille: On part à 19 h
+vérifier envoyé 1 fois Famille: "On part à 19 h"
+vérifier envoyé 0 fois Alex: "On part à 19 h"
+vérifier carte Alex
+vérifier pas de carte Famille

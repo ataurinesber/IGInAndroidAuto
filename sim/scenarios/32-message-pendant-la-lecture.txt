@@ -1,0 +1,9 @@
+# Un message arrive pendant que la voiture lit le précédent : il ne doit pas être marqué lu sans avoir été entendu.
+voiture branchée
+insta Léa: Tu viens ce soir ?
+écouter longuement Léa
+insta Léa: Ah, et ramène du pain
+attendre 3
+vérifier carte Léa
+écouter Léa
+vérifier entendu 1 fois "Ah, et ramène du pain"

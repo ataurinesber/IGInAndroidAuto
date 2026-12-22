@@ -1,0 +1,21 @@
+# Dix conversations et un groupe bavard avec photos : l'écran tient.
+voiture branchée
+insta Farid: 1
+insta Gaël: 2
+insta Hugo: 3
+insta Inès: 4
+insta Jade: 5
+insta Karim: 6
+insta Lina: 7
+insta Marie: 8
+insta Nathan: 9
+insta Alice dans Promo BUT: a
+insta Bob dans Promo BUT: b
+insta Chloé dans Promo BUT: c
+insta David dans Promo BUT: d
+insta Emma dans Promo BUT: e
+écran strict
+écran ouvre
+attendre 1
+vérifier écran "Promo BUT"
+vérifier écran "Nathan"

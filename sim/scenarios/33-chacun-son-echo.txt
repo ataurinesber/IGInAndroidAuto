@@ -1,0 +1,22 @@
+# Les trois autres façons dont Instagram peut réagir à ma réponse : jamais relue, conversation terminée.
+voiture branchée
+insta écho nul
+insta Léa: Un ?
+écouter Léa
+répondre Léa: Premier
+vérifier pas de carte Léa
+insta écho annule
+insta Tom: Deux ?
+écouter Tom
+répondre Tom: Second
+vérifier pas de carte Tom
+insta écho rien
+insta Zoé: Trois ?
+écouter Zoé
+répondre Zoé: Troisième
+vérifier pas de carte Zoé
+vérifier 3 alertes
+vérifier jamais entendu "Premier"
+vérifier envoyé 1 fois Léa: "Premier"
+vérifier envoyé 1 fois Tom: "Second"
+vérifier envoyé 1 fois Zoé: "Troisième"

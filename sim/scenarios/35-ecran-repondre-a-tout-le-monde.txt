@@ -1,0 +1,18 @@
+# Cinq réponses de suite depuis l'écran : Android Auto ne doit pas fermer l'appli.
+voiture branchée
+insta Ana: On mange où ?
+insta Ben: T'es où ?
+insta Chloé: Ça va ?
+insta Dan: Tu fais quoi ?
+insta Eva: Appelle-moi
+écran strict
+écran ouvre
+écran répond Ana: Chez moi
+écran répond Ben: En route
+écran répond Chloé: Oui
+écran répond Dan: Je conduis
+écran répond Eva: Plus tard
+vérifier écran "Eva"
+vérifier envoyé 1 fois Ana: "Chez moi"
+vérifier envoyé 1 fois Eva: "Plus tard"
+vérifier aucune carte

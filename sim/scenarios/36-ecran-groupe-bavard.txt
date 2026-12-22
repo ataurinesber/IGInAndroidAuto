@@ -1,0 +1,16 @@
+# Huit messages non lus dans un groupe, écoutés depuis l'écran : aucun n'est marqué lu sans avoir été entendu.
+voiture branchée
+insta Tom dans Potins: un
+insta Sara dans Potins: deux
+insta Luc dans Potins: trois
+insta Tom dans Potins: quatre
+insta Sara dans Potins: cinq
+insta Luc dans Potins: six
+insta Tom dans Potins: sept
+insta Sara dans Potins: huit
+écran ouvre
+écran écoute Potins
+vérifier entendu 1 fois "un"
+vérifier entendu 1 fois "trois"
+vérifier entendu 1 fois "huit"
+vérifier pas de carte Potins

@@ -1,0 +1,17 @@
+# Voiture stricte (5 étapes au plus) : l'écran reste ouvert pendant que sept personnes écrivent, et tout y est quand je le rouvre.
+voiture branchée
+insta Léa: un
+écran strict
+écran ouvre
+insta Tom: deux
+insta Zoé: trois
+insta Max: quatre
+insta Eva: cinq
+insta Luc: six
+insta Ana: sept
+insta Léa: huit
+attendre 1
+vérifier écran "huit"
+écran ferme
+écran ouvre
+vérifier écran "Ana"

@@ -1,0 +1,8 @@
+voiture branchée
+insta Alice dans Amis: On se retrouve ?
+insta Bob dans Amis: Oui !
+écouter Amis
+répondre Amis: À tout de suite !
+vérifier entendu 1 fois "On se retrouve ?"
+vérifier entendu 1 fois "Oui !"
+vérifier envoyé 1 fois Amis: "À tout de suite !"

@@ -1,0 +1,11 @@
+# Instagram republie ma réponse sous le nom de mon compte : elle ne doit ni sonner, ni être lue, ni proposer de répondre.
+voiture branchée
+insta Léa: On mange où ?
+écouter Léa
+répondre Léa: Chez Mario
+attendre 1
+vérifier envoyé 1 fois Léa: "Chez Mario"
+vérifier 1 alertes
+vérifier pas de carte Léa
+écouter Léa
+vérifier jamais entendu "Chez Mario"

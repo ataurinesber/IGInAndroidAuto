@@ -1,0 +1,8 @@
+# Une réaction arrive pendant que je dicte : ma réponse doit partir quand même.
+voiture branchée
+insta Léa: Tu viens ?
+écouter Léa
+insta Léa réagit ❤️
+répondre Léa: Oui !
+attendre 1
+vérifier envoyé 1 fois Léa: "Oui !"

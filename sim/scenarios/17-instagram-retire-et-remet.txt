@@ -1,0 +1,9 @@
+# Instagram retire puis remet aussitôt sa notification : le message n'a pas été lu, il doit rester.
+voiture branchée
+insta Léa: Rappelle-moi
+insta Léa reposte
+attendre 3
+vérifier carte Léa
+vérifier 1 alertes
+écouter Léa
+vérifier entendu 1 fois "Rappelle-moi"

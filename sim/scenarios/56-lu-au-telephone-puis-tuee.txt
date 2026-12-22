@@ -1,0 +1,10 @@
+# Je lis sur le téléphone avant de monter, puis Android ferme l'appli : le message ne revient pas dans la voiture.
+voiture débranchée
+insta Chloé: Tu peux prendre du pain ?
+insta Chloé lu ailleurs
+tuer l'appli
+attendre 4
+voiture branchée
+attendre 1
+vérifier aucune carte
+vérifier 0 alertes

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- En voiture -->
+    <string name="me">Moi</string>
+    <string name="says">%1$s : %2$s</string>
+    <string name="photo">Photo</string>
+    <string name="voice_message">Message vocal</string>
+    <string name="video">Vidéo</string>
+    <string name="attachment">Pièce jointe</string>
+    <string name="link">lien</string>
+    <string name="reel">un reel</string>
+    <string name="reply">Répondre</string>
+    <string name="mark_as_read">Marquer comme lu</string>
+    <string name="channel">Messages Instagram (Android Auto)</string>
+    <string name="not_sent">Message pour %1$s non envoyé : « %2$s ». Réessaie.</string>
+    <string name="quick_replies">👍\n❤️\nJ\'arrive !\nJe conduis, je te réponds après.\nOK</string>
+    <string name="car_empty">Aucun message Instagram pour l\'instant.</string>
+    <string name="car_sent">Envoyé : %s</string>
+    <string name="send_failed">Échec de l\'envoi</string>
+    <string name="test_message">Ceci est un message de test. Si tu l\'entends, tout marche. Tu peux y répondre.</string>
+
+    <!-- Sur le téléphone -->
+    <string name="subtitle">Tes messages privés Instagram dans Android Auto, avec réponse vocale.</string>
+    <string name="setup">À faire une fois</string>
+    <string name="setup_done">Toutes les autorisations sont données</string>
+    <string name="done">Fait : %s</string>
+    <string name="todo">À faire : %s</string>
+    <string name="step_notify">Afficher les messages dans Android Auto</string>
+    <string name="allow">Autoriser</string>
+    <string name="step_listen">Lire les notifications Instagram</string>
+    <string name="open_settings">Ouvrir les réglages</string>
+    <string name="step_listen_hint">Option grisée ? Ouvre les infos de l\'appli, puis ⋮ en haut à droite → « Autoriser les paramètres restreints ».</string>
+    <string name="open_app_info">Ouvrir les infos de l\'appli</string>
+    <string name="step_battery">Rester actif en arrière-plan</string>
+    <string name="step_unknown_sources">Dans Android Auto : touche 10 fois « Version », puis ⋮ → Paramètres développeur → coche « Sources inconnues ».</string>
+    <string name="open_car_settings">Ouvrir les réglages d\'Android Auto</string>
+    <string name="conversations">Conversations</string>
+    <string name="conversations_empty">Aucune conversation pour l\'instant. Elles s\'affichent ici dès qu\'un message Instagram arrive.</string>
+    <string name="conversations_hint">Touche une conversation pour dicter un message.</string>
+    <string name="bell_hint">🔔 rend un groupe silencieux en voiture.</string>
+    <string name="unread">Non lu. %s</string>
+    <string name="status">État</string>
+    <string name="service_on">Service de notifications actif.</string>
+    <string name="service_off">Service de notifications inactif.</string>
+    <string name="in_car">Connecté à Android Auto : les messages y sont envoyés.</string>
+    <string name="not_in_car">Pas en voiture : IGInAndroidAuto reste discret (pas de notifications en double).</string>
+    <string name="reply_unknown">Réponse vocale : en attente d\'un message Instagram pour vérifier.</string>
+    <string name="reply_yes">Réponse vocale : disponible.</string>
+    <string name="reply_no">Réponse vocale : Instagram ne la propose pas sur ce téléphone.</string>
+    <string name="send_test">Envoyer un message de test à la voiture</string>
+    <string name="test_sent">Message de test envoyé à la voiture</string>
+    <string name="test_needs_car">Branche d\'abord le téléphone à Android Auto.</string>
+    <string name="settings">Réglages</string>
+    <string name="mute_groups">Tous les groupes en silencieux en voiture</string>
+    <string name="group_rings">%s sonne en voiture. Touche pour le rendre silencieux.</string>
+    <string name="group_silent">%s est silencieux en voiture. Touche pour qu\'il sonne.</string>
+    <string name="edit_quick_replies">Modifier les réponses rapides</string>
+    <string name="edit_quick_replies_hint">Une réponse par ligne, 6 au maximum. Laisse vide pour retrouver celles d\'origine.</string>
+    <string name="save">Enregistrer</string>
+    <string name="cannot_reply">Instagram ne permet pas de répondre à cette conversation.</string>
+    <string name="dictate">Message pour %s</string>
+    <string name="no_dictation">Reconnaissance vocale indisponible</string>
+    <string name="send_to">Envoyer à %s ?</string>
+    <string name="send">Envoyer</string>
+    <string name="message_sent">Message envoyé</string>
+</resources>

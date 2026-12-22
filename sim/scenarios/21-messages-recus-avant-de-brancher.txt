@@ -1,0 +1,17 @@
+# Reçu avant de monter en voiture : visible sans bip une fois branché, rien en double avant.
+voiture débranchée
+insta Léa: Tu pars quand ?
+attendre 1
+vérifier aucune carte
+voiture branchée
+attendre 1
+vérifier carte Léa
+vérifier 0 alertes
+écouter Léa
+répondre Léa: Je pars
+attendre 1
+vérifier envoyé 1 fois Léa: "Je pars"
+voiture débranchée
+insta Léa: Ok
+attendre 1
+vérifier aucune carte

@@ -1,0 +1,15 @@
+# Plusieurs conversations : chacune garde sa carte, la réponse part au bon endroit.
+voiture branchée
+insta Alice dans Les potes: On sort ?
+insta Bob dans Famille: Dîner dimanche
+insta Alice: Et toi en privé ?
+vérifier carte Les potes
+vérifier carte Famille
+vérifier carte Alice
+écouter Famille
+répondre Famille: Je serai là
+attendre 1
+vérifier envoyé 1 fois Famille: "Je serai là"
+vérifier carte Les potes
+vérifier carte Alice
+vérifier pas de carte Famille

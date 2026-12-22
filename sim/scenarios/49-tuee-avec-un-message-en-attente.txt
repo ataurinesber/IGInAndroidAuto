@@ -1,0 +1,11 @@
+# Android tue l'appli alors qu'un message attend : il revient, mais pas celui déjà entendu.
+voiture branchée
+insta Léa: Tu peux prendre du pain ?
+écouter Léa
+insta Léa: Et du lait aussi
+tuer l'appli
+attendre 4
+écouter Léa
+vérifier entendu 1 fois "Tu peux prendre du pain ?"
+vérifier entendu 1 fois "Et du lait aussi"
+vérifier rien envoyé
